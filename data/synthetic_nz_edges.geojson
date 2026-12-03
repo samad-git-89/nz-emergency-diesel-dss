@@ -1,0 +1,633 @@
+{
+  "type": "FeatureCollection",
+  "name": "synthetic_nz_edges",
+  "metadata": {
+    "synthetic": true,
+    "illustrative": true,
+    "crs": "EPSG:4326",
+    "edge_types": ["road", "ferry", "coastal_shipping"],
+    "disclaimer": "SYNTHETIC RESEARCH DATASET: Illustrative multi-modal transport edges connecting synthetic NZ supply-chain nodes. Geometries are straight-line schematic connectors in EPSG:4326 and are not real NZTA/OSM road centrelines."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_TRG_AKL",
+        "source": "TERM_TRG",
+        "target": "BULK_AKL",
+        "edge_type": "road",
+        "length_km": 205.0,
+        "speed_kmh": 75.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[176.18, -37.65], [174.82, -36.92]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_TRG_HAM",
+        "source": "TERM_TRG",
+        "target": "DEP_HAM",
+        "edge_type": "road",
+        "length_km": 105.0,
+        "speed_kmh": 75.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[176.18, -37.65], [175.28, -37.79]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_AKL_HAM",
+        "source": "BULK_AKL",
+        "target": "DEP_HAM",
+        "edge_type": "road",
+        "length_km": 125.0,
+        "speed_kmh": 80.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.82, -36.92], [175.28, -37.79]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_AKL_HOSP",
+        "source": "BULK_AKL",
+        "target": "CUST_AKL_HOSP",
+        "edge_type": "road",
+        "length_km": 14.0,
+        "speed_kmh": 50.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.82, -36.92], [174.77, -36.86]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_AKL_RET",
+        "source": "BULK_AKL",
+        "target": "RET_AKL_01",
+        "edge_type": "road",
+        "length_km": 12.0,
+        "speed_kmh": 50.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.82, -36.92], [174.74, -36.90]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_HAM_FRT",
+        "source": "DEP_HAM",
+        "target": "CUST_HAM_FRT",
+        "edge_type": "road",
+        "length_km": 12.0,
+        "speed_kmh": 55.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[175.28, -37.79], [175.31, -37.82]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_HAM_NPL",
+        "source": "DEP_HAM",
+        "target": "DEP_NPL",
+        "edge_type": "road",
+        "length_km": 240.0,
+        "speed_kmh": 70.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[175.28, -37.79], [174.08, -39.06]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_HAM_NAP",
+        "source": "DEP_HAM",
+        "target": "DEP_NAP",
+        "edge_type": "road",
+        "length_km": 290.0,
+        "speed_kmh": 68.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[175.28, -37.79], [176.91, -39.49]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_TRG_NAP",
+        "source": "TERM_TRG",
+        "target": "DEP_NAP",
+        "edge_type": "road",
+        "length_km": 300.0,
+        "speed_kmh": 68.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[176.18, -37.65], [176.91, -39.49]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_NPL_ESS",
+        "source": "DEP_NPL",
+        "target": "CUST_NPL_ESS",
+        "edge_type": "road",
+        "length_km": 10.0,
+        "speed_kmh": 55.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.08, -39.06], [174.12, -39.09]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_NPL_WLG",
+        "source": "DEP_NPL",
+        "target": "TERM_WLG",
+        "edge_type": "road",
+        "length_km": 350.0,
+        "speed_kmh": 72.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.08, -39.06], [174.80, -41.28]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_NAP_EMRG",
+        "source": "DEP_NAP",
+        "target": "CUST_NAP_EMRG",
+        "edge_type": "road",
+        "length_km": 18.0,
+        "speed_kmh": 55.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[176.91, -39.49], [176.84, -39.64]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_NAP_WLG",
+        "source": "DEP_NAP",
+        "target": "TERM_WLG",
+        "edge_type": "road",
+        "length_km": 320.0,
+        "speed_kmh": 72.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[176.91, -39.49], [174.80, -41.28]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_WLG_TEL",
+        "source": "TERM_WLG",
+        "target": "CUST_WLG_TEL",
+        "edge_type": "road",
+        "length_km": 8.0,
+        "speed_kmh": 45.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.80, -41.28], [174.78, -41.29]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_PIC_NSN",
+        "source": "DEP_PIC",
+        "target": "CUST_NSN_FOOD",
+        "edge_type": "road",
+        "length_km": 110.0,
+        "speed_kmh": 68.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.00, -41.29], [173.28, -41.27]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_PIC_CHC",
+        "source": "DEP_PIC",
+        "target": "DEP_CHC",
+        "edge_type": "road",
+        "length_km": 335.0,
+        "speed_kmh": 72.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.00, -41.29], [172.60, -43.53]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_LYT_CHC",
+        "source": "TERM_LYT",
+        "target": "DEP_CHC",
+        "edge_type": "road",
+        "length_km": 16.0,
+        "speed_kmh": 55.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.72, -43.61], [172.60, -43.53]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_CHC_HOSP",
+        "source": "DEP_CHC",
+        "target": "CUST_CHC_HOSP",
+        "edge_type": "road",
+        "length_km": 10.0,
+        "speed_kmh": 45.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.60, -43.53], [172.63, -43.54]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_CHC_EMRG",
+        "source": "DEP_CHC",
+        "target": "CUST_CHC_EMRG",
+        "edge_type": "road",
+        "length_km": 14.0,
+        "speed_kmh": 50.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.60, -43.53], [172.55, -43.49]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_CHC_RET",
+        "source": "DEP_CHC",
+        "target": "RET_CHC_01",
+        "edge_type": "road",
+        "length_km": 11.0,
+        "speed_kmh": 50.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.60, -43.53], [172.66, -43.51]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_CHC_TIM",
+        "source": "DEP_CHC",
+        "target": "CUST_TIM_ESS",
+        "edge_type": "road",
+        "length_km": 165.0,
+        "speed_kmh": 75.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.60, -43.53], [171.25, -44.40]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_TIM_DUN",
+        "source": "CUST_TIM_ESS",
+        "target": "BULK_DUN",
+        "edge_type": "road",
+        "length_km": 200.0,
+        "speed_kmh": 75.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[171.25, -44.40], [170.52, -45.88]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_CHC_DUN",
+        "source": "DEP_CHC",
+        "target": "BULK_DUN",
+        "edge_type": "road",
+        "length_km": 360.0,
+        "speed_kmh": 75.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.60, -43.53], [170.52, -45.88]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "RD_DUN_FRT",
+        "source": "BULK_DUN",
+        "target": "CUST_DUN_FRT",
+        "edge_type": "road",
+        "length_km": 12.0,
+        "speed_kmh": 50.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[170.52, -45.88], [170.50, -45.90]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "FERRY_COOK_STRAIT",
+        "source": "TERM_WLG",
+        "target": "DEP_PIC",
+        "edge_type": "ferry",
+        "length_km": 92.0,
+        "speed_kmh": 26.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "capacity_tankers": 4,
+        "schedule_interval_h": 4.0,
+        "boarding_turnaround_h": 1.0,
+        "bidirectional": true,
+        "active_by_default": true,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.80, -41.28], [174.00, -41.29]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "COAST_TRG_WLG",
+        "source": "TERM_TRG",
+        "target": "TERM_WLG",
+        "edge_type": "coastal_shipping",
+        "length_km": 680.0,
+        "speed_kmh": 24.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "capacity_kl": 350.0,
+        "schedule_interval_h": 24.0,
+        "bidirectional": true,
+        "active_by_default": false,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[176.18, -37.65], [174.80, -41.28]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "COAST_WLG_LYT",
+        "source": "TERM_WLG",
+        "target": "TERM_LYT",
+        "edge_type": "coastal_shipping",
+        "length_km": 320.0,
+        "speed_kmh": 24.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "capacity_kl": 350.0,
+        "schedule_interval_h": 24.0,
+        "bidirectional": true,
+        "active_by_default": false,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.80, -41.28], [172.72, -43.61]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "COAST_WLG_DUN",
+        "source": "TERM_WLG",
+        "target": "BULK_DUN",
+        "edge_type": "coastal_shipping",
+        "length_km": 640.0,
+        "speed_kmh": 24.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "capacity_kl": 300.0,
+        "schedule_interval_h": 36.0,
+        "bidirectional": true,
+        "active_by_default": false,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[174.80, -41.28], [170.52, -45.88]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "COAST_LYT_DUN",
+        "source": "TERM_LYT",
+        "target": "BULK_DUN",
+        "edge_type": "coastal_shipping",
+        "length_km": 340.0,
+        "speed_kmh": 24.0,
+        "status": "open",
+        "delay_multiplier": 1.0,
+        "capacity_kl": 300.0,
+        "schedule_interval_h": 24.0,
+        "bidirectional": true,
+        "active_by_default": false,
+        "synthetic": true,
+        "illustrative": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[172.72, -43.61], [170.52, -45.88]]
+      }
+    }
+  ]
+}

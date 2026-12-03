@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aotearoa Emergency Diesel Supply Resilience DSS (Illustrative)</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="disclaimer-banner" role="banner">
+    <strong>Synthetic illustrative data - not for operational use</strong>
+    <span class="banner-sub">SimPy Python Single Source of Truth · EPSG:4326 Offline Dashboard</span>
+    <span id="gisStatusPill" class="gis-pill">Validating GIS...</span>
+  </header>
+
+  <main class="app-layout">
+    <aside class="sidebar" aria-label="Simulation Controls">
+      <section class="panel">
+        <h2>1. Scenario &amp; Monte Carlo</h2>
+        <label class="field">
+          <span>Scenario</span>
+          <select id="scenarioSelect"></select>
+        </label>
+        <p id="scenarioDesc" class="muted-small"></p>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Replications (1–500)</span>
+            <input id="repsInput" type="number" min="1" max="500" step="1" value="100" />
+          </label>
+          <label class="field">
+            <span>Base Seed</span>
+            <input id="seedInput" type="number" min="0" step="1" value="1001" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Horizon (h, max 720)</span>
+            <input id="horizonInput" type="number" min="1" max="720" step="1" value="96" />
+          </label>
+          <label class="field">
+            <span>Dispatch Policy</span>
+            <select id="policySelect">
+              <option value="priority_greedy">priority_greedy</option>
+              <option value="optimization_stub">optimization_stub</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. Disruption Overrides</h2>
+        <label class="field">
+          <span>Severity Multiplier: <strong id="sevMultValue">1.0x</strong></span>
+          <input id="sevMultInput" type="range" min="0.25" max="4.0" step="0.05" value="1.0" />
+        </label>
+        <label class="field">
+          <span>Duration Multiplier: <strong id="durMultValue">1.0x</strong></span>
+          <input id="durMultInput" type="range" min="0.25" max="4.0" step="0.05" value="1.0" />
+        </label>
+        <div id="disruptionList" class="disruption-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>3. Interventions</h2>
+        <label class="check-row">
+          <input id="ivPreposCheck" type="checkbox" />
+          <span>Stock Prepositioning</span>
+        </label>
+        <label class="check-row">
+          <input id="ivCoastalCheck" type="checkbox" />
+          <span>Coastal Shipping Vessels</span>
+        </label>
+
+        <div class="sub-box">
+          <label class="check-row">
+            <input id="ivExtraTankersCheck" type="checkbox" />
+            <span><strong>Extra Commercial Tankers</strong></span>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>North Count</span>
+              <input id="extraNorthCount" type="number" min="0" max="50" value="2" />
+            </label>
+            <label class="field">
+              <span>North Home Node</span>
+              <select id="extraNorthHome"></select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>South Count</span>
+              <input id="extraSouthCount" type="number" min="0" max="50" value="0" />
+            </label>
+            <label class="field">
+              <span>South Home Node</span>
+              <select id="extraSouthHome"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <label class="check-row">
+            <input id="ivNzdfCheck" type="checkbox" />
+            <span><strong>NZDF Tanker Assets</strong></span>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>North Count</span>
+              <input id="nzdfNorthCount" type="number" min="0" max="50" value="2" />
+            </label>
+            <label class="field">
+              <span>South Count</span>
+              <input id="nzdfSouthCount" type="number" min="0" max="50" value="0" />
+            </label>
+          </div>
+        </div>
+
+        <button id="runSimulationBtn" type="button" class="btn btn-primary btn-full">Run Simulation</button>
+        <div id="progressWrap" class="progress-wrap" hidden>
+          <div class="progress-track">
+            <div id="progressBarFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="progressLabel" class="progress-label">Idle</div>
+        </div>
+        <div id="runErrorBox" class="error-box" role="alert"></div>
+      </section>
+
+      <section class="panel">
+        <h2>4. Compare Runs (CRN Paired)</h2>
+        <label class="field">
+          <span>Run A (Baseline / Reference)</span>
+          <select id="compareRunA"></select>
+        </label>
+        <label class="field">
+          <span>Run B (Variant / Intervention)</span>
+          <select id="compareRunB"></select>
+        </label>
+        <button id="compareRunsBtn" type="button" class="btn btn-secondary btn-full">Compare Run B vs Run A</button>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <section class="panel map-panel">
+        <div class="map-toolbar">
+          <div class="map-title-group">
+            <h2>Network &amp; Dispatch Playback</h2>
+            <span class="rep0-badge">Sample replication 0 - not the average</span>
+          </div>
+          <label class="tile-toggle">
+            <input id="osmTilesToggle" type="checkbox" />
+            <span>Online OpenStreetMap tiles (optional)</span>
+          </label>
+        </div>
+
+        <div id="nzMap" class="nz-map" aria-label="New Zealand synthetic supply network map"></div>
+
+        <div class="playback-bar">
+          <button id="playMapBtn" type="button" class="btn btn-secondary">▶ Play</button>
+          <input id="timeSlider" type="range" min="0" max="96" step="1" value="0" aria-label="Simulation hour" />
+          <span id="timeReadout" class="time-readout">t = 0 h / 96 h</span>
+        </div>
+        <div id="activeHazardsReadout" class="hazards-strip">Active hazards: None</div>
+
+        <div class="legend-strip" aria-label="Map visual encoding legend">
+          <span><span class="sym sym-term">◆ TERM</span> Import Terminal</span>
+          <span><span class="sym sym-bulk">■ BULK</span> Bulk Storage</span>
+          <span><span class="sym sym-dep">▲ DEP</span> Regional Depot</span>
+          <span><span class="sym sym-p1">◎ P1</span> Priority 1 Customer</span>
+          <span><span class="sym sym-so">[!]</span> Stockout / Power Outage</span>
+          <span><span class="line-sym line-open">━━ OPEN</span></span>
+          <span><span class="line-sym line-delay">╍╍ DELAY</span></span>
+          <span><span class="line-sym line-block">┈ BLOCKED [X]</span></span>
+          <span><span class="line-sym line-ferry">━·━ FERRY</span></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Monte Carlo KPI Summary</h2>
+        <div id="kpiContainer"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Replication Timeline Distributions</h2>
+        <div id="chartsContainer" class="charts-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>CRN Paired Scenario Comparison</h2>
+        <div id="compareContainer"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Sample Replication 0 Discrete Event Log</h2>
+        <div id="eventsContainer">
+          <div class="empty-state">Events from Sample Replication 0 will load after a simulation run completes.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

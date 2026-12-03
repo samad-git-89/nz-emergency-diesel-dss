@@ -1,0 +1,168 @@
+# ILLUSTRATIVE SCENARIO CONFIGURATION — SYNTHETIC RESEARCH DATA ONLY
+# Intervention-enabled CRN companion to north_island_cyclone.yaml.
+
+name: "North Island Cyclone + Stock Prepositioning & Extra Tankers (ILLUSTRATIVE)"
+description: >
+  ILLUSTRATIVE intervention-enabled variant of north_island_cyclone.yaml activating
+  stock prepositioning (Napier depot and Hawke's Bay emergency operations) plus
+  two extra commercial tankers on the North Island (arrival at t=8h). Shares
+  base_seed=1001 for Common Random Numbers (CRN) paired comparison.
+hazard_reference: >
+  Illustrative severe North Island ex-tropical cyclone analogue with pre-event
+  stock prepositioning and commercial fleet augmentation (ILLUSTRATIVE placeholder only).
+
+assumptions:
+  fuel_type: "diesel"
+  volume_unit: "kL"
+  time_unit: "h"
+  illustrative_note: "All disruption onsets, triangular restoration durations, and NZD costs are ILLUSTRATIVE."
+  include_retail: false
+  driver_max_shift_h: 11.0
+  driver_mandatory_rest_h: 10.0
+  proactive_rest_duty_fraction: 0.55
+  urgent_autonomy_threshold_h: 12.0
+  reorder_autonomy_threshold_h: 24.0
+  reorder_fill_fraction: 0.65
+  load_turnaround_h: 0.75
+  unload_turnaround_h: 0.75
+
+simulation:
+  horizon_h: 96.0
+  replications: 30
+  base_seed: 1001
+  time_step_h: 1.0
+  dispatch_interval_h: 1.0
+  travel_time_noise:
+    distribution: "lognormal"
+    mean_multiplier: 1.0
+    sigma: 0.12
+
+fleet:
+  tankers:
+    - { tanker_id: "TK_NI_01", home_node: "TERM_TRG", capacity_kl: 42.0, speed_kmh: 72.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_02", home_node: "TERM_TRG", capacity_kl: 42.0, speed_kmh: 72.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_03", home_node: "BULK_AKL", capacity_kl: 40.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_04", home_node: "TERM_WLG", capacity_kl: 38.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_05", home_node: "DEP_HAM",  capacity_kl: 36.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_01", home_node: "TERM_LYT", capacity_kl: 40.0, speed_kmh: 70.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_02", home_node: "DEP_CHC",  capacity_kl: 38.0, speed_kmh: 70.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_03", home_node: "BULK_DUN", capacity_kl: 36.0, speed_kmh: 68.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_04", home_node: "DEP_PIC",  capacity_kl: 36.0, speed_kmh: 68.0, island: "south", available_from_h: 0.0 }
+
+disruptions:
+  - disruption_id: "DIS_CYC_TRG_NAP_BLK"
+    target_type: "edge"
+    target_id: "RD_TRG_NAP"
+    disruption_type: "road_blocked"
+    onset_h: 4.0
+    severity: 1.0
+    duration_dist:
+      type: "triangular"
+      low: 30.0
+      mode: 48.0
+      high: 72.0
+
+  - disruption_id: "DIS_CYC_HAM_NAP_BLK"
+    target_type: "edge"
+    target_id: "RD_HAM_NAP"
+    disruption_type: "road_blocked"
+    onset_h: 6.0
+    severity: 1.0
+    duration_dist:
+      type: "triangular"
+      low: 24.0
+      mode: 36.0
+      high: 54.0
+
+  - disruption_id: "DIS_CYC_TRG_HAM_DEG"
+    target_type: "edge"
+    target_id: "RD_TRG_HAM"
+    disruption_type: "road_degraded"
+    onset_h: 4.0
+    severity: 1.6
+    duration_dist:
+      type: "triangular"
+      low: 18.0
+      mode: 30.0
+      high: 48.0
+
+  - disruption_id: "DIS_CYC_TRG_AKL_DEG"
+    target_type: "edge"
+    target_id: "RD_TRG_AKL"
+    disruption_type: "road_degraded"
+    onset_h: 4.0
+    severity: 1.5
+    duration_dist:
+      type: "triangular"
+      low: 18.0
+      mode: 28.0
+      high: 42.0
+
+  - disruption_id: "DIS_CYC_NI_CENTRAL_ELEC"
+    target_type: "zone"
+    target_id: "NI_CENTRAL"
+    disruption_type: "electricity_outage"
+    onset_h: 6.0
+    severity: 1.0
+    duration_dist:
+      type: "triangular"
+      low: 24.0
+      mode: 36.0
+      high: 60.0
+
+  - disruption_id: "DIS_CYC_NI_CENTRAL_TEL"
+    target_type: "zone"
+    target_id: "NI_CENTRAL"
+    disruption_type: "telecom_outage"
+    onset_h: 6.0
+    severity: 1.0
+    dispatch_delay_h: 2.0
+    duration_dist:
+      type: "triangular"
+      low: 12.0
+      mode: 24.0
+      high: 36.0
+
+interventions:
+  demand_prioritisation:
+    enabled: true
+    policy_name: "priority_greedy"
+    priority_weights: { 1: 100.0, 2: 20.0, 3: 5.0 }
+    fixed_cost_nzd: 0.0
+    hourly_cost_nzd: 0.0
+
+  stock_prepositioning:
+    enabled: true
+    allocations_kl:
+      DEP_NAP: 120.0
+      CUST_NAP_EMRG: 18.0
+    fixed_cost_nzd: 25000.0
+    cost_per_kl_nzd: 120.0
+
+  coastal_shipping:
+    enabled: false
+    edges: ["COAST_TRG_WLG"]
+    fixed_cost_nzd: 85000.0
+    cost_per_voyage_nzd: 28000.0
+
+  extra_commercial_tankers:
+    enabled: true
+    count_north: 2
+    count_south: 0
+    home_node_north: "TERM_WLG"          # Connected powered gateway into Napier via open RD_NAP_WLG
+    home_node_south: "DEP_CHC"
+    capacity_kl: 38.0
+    speed_kmh: 70.0
+    arrival_h: 8.0
+    fixed_cost_per_tanker_nzd: 8000.0
+    hourly_cost_per_tanker_nzd: 320.0
+
+  nzdf_assets:
+    enabled: false
+    count_north: 2
+    count_south: 0
+    capacity_kl: 25.0
+    speed_kmh: 65.0
+    arrival_h: 18.0
+    fixed_cost_per_asset_nzd: 15000.0
+    hourly_cost_per_asset_nzd: 450.0

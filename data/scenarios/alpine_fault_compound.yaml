@@ -1,0 +1,169 @@
+# ILLUSTRATIVE SCENARIO CONFIGURATION — SYNTHETIC RESEARCH DATA ONLY
+# Do not interpret capacities, costs, or durations as calibrated real-world operational values.
+
+name: "South-Central Compound Seismic Shock (ILLUSTRATIVE)"
+description: >
+  ILLUSTRATIVE compound South Island earthquake scenario causing a major outage
+  at the synthetic Lyttelton import terminal, blockage of the Picton–Christchurch
+  corridor, degradation of Cook Strait ferry and southern corridors, and regional
+  electricity plus telecom loss in Canterbury.
+hazard_reference: >
+  Illustrative South Island major seismic rupture analogue (free-text qualitative
+  reference to terminal wharf/liquefaction outage, alpine corridor landslips, and
+  Canterbury utility outages; ILLUSTRATIVE placeholder only, no probability assigned).
+
+assumptions:
+  fuel_type: "diesel"
+  volume_unit: "kL"
+  time_unit: "h"
+  illustrative_note: "All disruption onsets, triangular restoration durations, and NZD costs are ILLUSTRATIVE."
+  include_retail: false
+  driver_max_shift_h: 11.0
+  driver_mandatory_rest_h: 10.0
+  proactive_rest_duty_fraction: 0.55
+  urgent_autonomy_threshold_h: 12.0
+  reorder_autonomy_threshold_h: 24.0
+  reorder_fill_fraction: 0.65
+  load_turnaround_h: 0.75
+  unload_turnaround_h: 0.75
+
+simulation:
+  horizon_h: 96.0
+  replications: 30
+  base_seed: 1001                      # Identical base_seed to baseline.yaml for CRN paired comparison
+  time_step_h: 1.0
+  dispatch_interval_h: 1.0
+  travel_time_noise:
+    distribution: "lognormal"
+    mean_multiplier: 1.0
+    sigma: 0.14                        # ILLUSTRATIVE post-seismic road surface variance
+
+fleet:
+  tankers:
+    - { tanker_id: "TK_NI_01", home_node: "TERM_TRG", capacity_kl: 42.0, speed_kmh: 72.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_02", home_node: "TERM_TRG", capacity_kl: 42.0, speed_kmh: 72.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_03", home_node: "BULK_AKL", capacity_kl: 40.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_04", home_node: "TERM_WLG", capacity_kl: 38.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_05", home_node: "DEP_HAM",  capacity_kl: 36.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_01", home_node: "TERM_LYT", capacity_kl: 40.0, speed_kmh: 70.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_02", home_node: "DEP_CHC",  capacity_kl: 38.0, speed_kmh: 70.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_03", home_node: "BULK_DUN", capacity_kl: 36.0, speed_kmh: 68.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_04", home_node: "DEP_PIC",  capacity_kl: 36.0, speed_kmh: 68.0, island: "south", available_from_h: 0.0 }
+
+disruptions:
+  - disruption_id: "DIS_EQ_LYT_PORT_OUT"
+    target_type: "node"
+    target_id: "TERM_LYT"
+    disruption_type: "port_outage"
+    onset_h: 2.0
+    severity: 1.0                      # Disables terminal loading & ship resupply during outage
+    duration_dist:
+      type: "triangular"
+      low: 48.0
+      mode: 72.0
+      high: 96.0
+
+  - disruption_id: "DIS_EQ_PIC_CHC_BLK"
+    target_type: "edge"
+    target_id: "RD_PIC_CHC"
+    disruption_type: "road_blocked"
+    onset_h: 2.0
+    severity: 1.0
+    duration_dist:
+      type: "triangular"
+      low: 36.0
+      mode: 54.0
+      high: 78.0
+
+  - disruption_id: "DIS_EQ_CHC_TIM_DEG"
+    target_type: "edge"
+    target_id: "RD_CHC_TIM"
+    disruption_type: "road_degraded"
+    onset_h: 2.0
+    severity: 1.9                      # ILLUSTRATIVE 1.9x travel-time multiplier
+    duration_dist:
+      type: "triangular"
+      low: 24.0
+      mode: 42.0
+      high: 66.0
+
+  - disruption_id: "DIS_EQ_COOK_FERRY_DEG"
+    target_type: "edge"
+    target_id: "FERRY_COOK_STRAIT"
+    disruption_type: "ferry_degraded"
+    onset_h: 2.0
+    severity: 1.8                      # ILLUSTRATIVE reduced ferry speed / berth turnaround delay
+    duration_dist:
+      type: "triangular"
+      low: 18.0
+      mode: 36.0
+      high: 54.0
+
+  - disruption_id: "DIS_EQ_CANTERBURY_ELEC"
+    target_type: "zone"
+    target_id: "SI_CANTERBURY"
+    disruption_type: "electricity_outage"
+    onset_h: 2.0
+    severity: 1.0
+    duration_dist:
+      type: "triangular"
+      low: 30.0
+      mode: 48.0
+      high: 72.0
+
+  - disruption_id: "DIS_EQ_CANTERBURY_TEL"
+    target_type: "zone"
+    target_id: "SI_CANTERBURY"
+    disruption_type: "telecom_outage"
+    onset_h: 2.0
+    severity: 1.0
+    dispatch_delay_h: 3.0              # ILLUSTRATIVE 3h dispatch communication delay
+    duration_dist:
+      type: "triangular"
+      low: 18.0
+      mode: 30.0
+      high: 48.0
+
+interventions:
+  demand_prioritisation:
+    enabled: true
+    policy_name: "priority_greedy"
+    priority_weights: { 1: 100.0, 2: 20.0, 3: 5.0 }
+    fixed_cost_nzd: 0.0
+    hourly_cost_nzd: 0.0
+
+  stock_prepositioning:
+    enabled: false
+    allocations_kl:
+      DEP_CHC: 150.0
+      CUST_CHC_HOSP: 25.0
+    fixed_cost_nzd: 25000.0
+    cost_per_kl_nzd: 120.0
+
+  coastal_shipping:
+    enabled: false
+    edges: ["COAST_WLG_DUN", "COAST_LYT_DUN"]
+    fixed_cost_nzd: 85000.0
+    cost_per_voyage_nzd: 28000.0
+
+  extra_commercial_tankers:
+    enabled: false
+    count_north: 0
+    count_south: 2
+    home_node_north: "TERM_TRG"
+    home_node_south: "DEP_CHC"
+    capacity_kl: 38.0
+    speed_kmh: 70.0
+    arrival_h: 10.0
+    fixed_cost_per_tanker_nzd: 8000.0
+    hourly_cost_per_tanker_nzd: 320.0
+
+  nzdf_assets:
+    enabled: false
+    count_north: 0
+    count_south: 3
+    capacity_kl: 25.0
+    speed_kmh: 65.0
+    arrival_h: 18.0
+    fixed_cost_per_asset_nzd: 15000.0
+    hourly_cost_per_asset_nzd: 450.0

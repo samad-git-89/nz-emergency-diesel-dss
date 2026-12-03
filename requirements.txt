@@ -1,0 +1,23 @@
+# Core discrete-event simulation, graph routing, and statistics
+simpy>=4.1.1
+networkx>=3.2
+numpy>=1.26
+
+# API and configuration
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pyyaml>=6.0
+
+# GIS ingestion and validation (GeoJSON, Shapefile, CRS validation)
+shapely>=2.0
+pyproj>=3.6
+pyshp>=2.3
+
+# Testing
+pytest>=8.0
+httpx>=0.27
+
+# Optional extras (not required for core prototype):
+# osmnx>=1.9          # For OSMnx graph extraction (OSM data is ODbL)
+# pulp>=2.8           # Or ortools>=9.9 for OptimizationDispatchPolicy

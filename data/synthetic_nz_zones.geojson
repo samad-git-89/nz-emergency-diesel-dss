@@ -1,0 +1,156 @@
+{
+  "type": "FeatureCollection",
+  "name": "synthetic_nz_zones",
+  "metadata": {
+    "synthetic": true,
+    "illustrative": true,
+    "crs": "EPSG:4326",
+    "disclaimer": "SYNTHETIC RESEARCH DATASET: Simplified illustrative zone polygons for Aotearoa New Zealand emergency diesel logistics prototyping. Not real CDEM, regional council, or utility boundaries."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "NI_UPPER",
+        "name": "Upper North Island (Synthetic Zone)",
+        "island": "north",
+        "synthetic": true,
+        "illustrative": true,
+        "baseline_electricity_available": true,
+        "baseline_telecom_available": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [174.0, -38.3],
+            [176.8, -38.3],
+            [176.8, -36.2],
+            [174.0, -36.2],
+            [174.0, -38.3]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "NI_CENTRAL",
+        "name": "Central North Island (Synthetic Zone)",
+        "island": "north",
+        "synthetic": true,
+        "illustrative": true,
+        "baseline_electricity_available": true,
+        "baseline_telecom_available": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [173.6, -40.3],
+            [177.5, -40.3],
+            [177.5, -38.3],
+            [173.6, -38.3],
+            [173.6, -40.3]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "NI_LOWER",
+        "name": "Lower North Island (Synthetic Zone)",
+        "island": "north",
+        "synthetic": true,
+        "illustrative": true,
+        "baseline_electricity_available": true,
+        "baseline_telecom_available": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [174.3, -41.6],
+            [176.5, -41.6],
+            [176.5, -40.3],
+            [174.3, -40.3],
+            [174.3, -41.6]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "SI_UPPER",
+        "name": "Upper South Island (Synthetic Zone)",
+        "island": "south",
+        "synthetic": true,
+        "illustrative": true,
+        "baseline_electricity_available": true,
+        "baseline_telecom_available": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [172.0, -42.4],
+            [174.25, -42.4],
+            [174.25, -40.6],
+            [172.0, -40.6],
+            [172.0, -42.4]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "SI_CANTERBURY",
+        "name": "Canterbury (Synthetic Zone)",
+        "island": "south",
+        "synthetic": true,
+        "illustrative": true,
+        "baseline_electricity_available": true,
+        "baseline_telecom_available": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [170.8, -44.8],
+            [173.4, -44.8],
+            [173.4, -42.4],
+            [170.8, -42.4],
+            [170.8, -44.8]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "SI_LOWER",
+        "name": "Lower South Island (Synthetic Zone)",
+        "island": "south",
+        "synthetic": true,
+        "illustrative": true,
+        "baseline_electricity_available": true,
+        "baseline_telecom_available": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [168.0, -46.6],
+            [171.4, -46.6],
+            [171.4, -44.8],
+            [168.0, -44.8],
+            [168.0, -46.6]
+          ]
+        ]
+      }
+    }
+  ]
+}

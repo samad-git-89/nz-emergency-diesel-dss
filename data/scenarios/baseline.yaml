@@ -1,0 +1,93 @@
+# ILLUSTRATIVE SCENARIO CONFIGURATION — SYNTHETIC RESEARCH DATA ONLY
+# Do not interpret capacities, costs, or durations as calibrated real-world operational values.
+
+name: "Baseline Nominal Operations (ILLUSTRATIVE)"
+description: >
+  ILLUSTRATIVE baseline scenario representing routine diesel distribution across
+  synthetic North and South Island supply tiers without major natural-hazard
+  disruptions. Used as the Common Random Numbers (CRN) reference baseline for
+  paired scenario comparisons.
+hazard_reference: "None — nominal operating baseline (ILLUSTRATIVE placeholder, no probability assigned)."
+
+assumptions:
+  fuel_type: "diesel"
+  volume_unit: "kL"
+  time_unit: "h"
+  illustrative_note: "All fleet sizes, storage levels, demand rates, and NZD costs are ILLUSTRATIVE placeholders."
+  include_retail: false
+  driver_max_shift_h: 11.0             # ILLUSTRATIVE: max continuous driving/duty shift before mandatory rest
+  driver_mandatory_rest_h: 10.0        # ILLUSTRATIVE: mandatory off-duty rest duration after shift
+  proactive_rest_duty_fraction: 0.55   # ILLUSTRATIVE: idle duty fraction triggering proactive mandatory rest
+  urgent_autonomy_threshold_h: 12.0    # ILLUSTRATIVE: imminent-stockout urgency band threshold (h)
+  reorder_autonomy_threshold_h: 24.0   # ILLUSTRATIVE: routine reorder autonomy threshold (h)
+  reorder_fill_fraction: 0.65          # ILLUSTRATIVE: routine reorder tank fill-fraction threshold
+  load_turnaround_h: 0.75              # ILLUSTRATIVE: tanker loading setup/paperwork overhead at origin
+  unload_turnaround_h: 0.75            # ILLUSTRATIVE: tanker unloading setup/hookup overhead at customer
+
+simulation:
+  horizon_h: 96.0
+  replications: 30
+  base_seed: 1001
+  time_step_h: 1.0
+  dispatch_interval_h: 1.0
+  travel_time_noise:
+    distribution: "lognormal"    # Sampled ONCE per edge per replication (never per candidate)
+    mean_multiplier: 1.0
+    sigma: 0.08                  # ILLUSTRATIVE travel-time dispersion
+
+fleet:
+  # ILLUSTRATIVE commercial tanker fleet (capacity in kL, speed in km/h)
+  tankers:
+    - { tanker_id: "TK_NI_01", home_node: "TERM_TRG", capacity_kl: 42.0, speed_kmh: 72.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_02", home_node: "TERM_TRG", capacity_kl: 42.0, speed_kmh: 72.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_03", home_node: "BULK_AKL", capacity_kl: 40.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_04", home_node: "TERM_WLG", capacity_kl: 38.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_NI_05", home_node: "DEP_HAM",  capacity_kl: 36.0, speed_kmh: 70.0, island: "north", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_01", home_node: "TERM_LYT", capacity_kl: 40.0, speed_kmh: 70.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_02", home_node: "DEP_CHC",  capacity_kl: 38.0, speed_kmh: 70.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_03", home_node: "BULK_DUN", capacity_kl: 36.0, speed_kmh: 68.0, island: "south", available_from_h: 0.0 }
+    - { tanker_id: "TK_SI_04", home_node: "DEP_PIC",  capacity_kl: 36.0, speed_kmh: 68.0, island: "south", available_from_h: 0.0 }
+
+disruptions: []
+
+interventions:
+  demand_prioritisation:
+    enabled: true
+    policy_name: "priority_greedy"   # Options: priority_greedy | optimization_stub
+    priority_weights: { 1: 100.0, 2: 20.0, 3: 5.0 }  # ILLUSTRATIVE weights
+    fixed_cost_nzd: 0.0
+    hourly_cost_nzd: 0.0
+
+  stock_prepositioning:
+    enabled: false
+    allocations_kl: {}               # Node ID -> extra initial kL (ILLUSTRATIVE)
+    fixed_cost_nzd: 25000.0          # ILLUSTRATIVE setup/logistics cost
+    cost_per_kl_nzd: 120.0           # ILLUSTRATIVE transfer & holding cost per kL
+
+  coastal_shipping:
+    enabled: false
+    edges: []
+    fixed_cost_nzd: 85000.0          # ILLUSTRATIVE vessel charter activation cost
+    cost_per_voyage_nzd: 28000.0     # ILLUSTRATIVE per-voyage operating cost
+
+  extra_commercial_tankers:
+    enabled: false
+    count_north: 0
+    count_south: 0
+    home_node_north: "TERM_TRG"
+    home_node_south: "DEP_CHC"
+    capacity_kl: 38.0
+    speed_kmh: 70.0
+    arrival_h: 6.0
+    fixed_cost_per_tanker_nzd: 8000.0    # ILLUSTRATIVE mobilisation cost
+    hourly_cost_per_tanker_nzd: 320.0    # ILLUSTRATIVE charter + driver cost/h
+
+  nzdf_assets:
+    enabled: false
+    count_north: 0
+    count_south: 0
+    capacity_kl: 25.0
+    speed_kmh: 65.0
+    arrival_h: 18.0
+    fixed_cost_per_asset_nzd: 15000.0    # ILLUSTRATIVE deployment cost
+    hourly_cost_per_asset_nzd: 450.0     # ILLUSTRATIVE operating cost/h

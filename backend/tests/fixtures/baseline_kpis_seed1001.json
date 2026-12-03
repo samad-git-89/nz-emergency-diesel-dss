@@ -1,0 +1,662 @@
+{
+  "bottlenecks": {
+    "depots": [
+      {
+        "final_stock_kl_mean": 94.06333333333335,
+        "node_id": "DEP_CHC",
+        "stock_zero_hours_mean": 0.9666666666666667,
+        "tier": "regional_depot"
+      },
+      {
+        "final_stock_kl_mean": 507.90999999999985,
+        "node_id": "BULK_AKL",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "bulk_storage"
+      },
+      {
+        "final_stock_kl_mean": 269.6599999999999,
+        "node_id": "BULK_DUN",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "bulk_storage"
+      },
+      {
+        "final_stock_kl_mean": 164.12666666666667,
+        "node_id": "DEP_HAM",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "regional_depot"
+      },
+      {
+        "final_stock_kl_mean": 153.55,
+        "node_id": "DEP_NAP",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "regional_depot"
+      },
+      {
+        "final_stock_kl_mean": 177.48666666666674,
+        "node_id": "DEP_NPL",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "regional_depot"
+      },
+      {
+        "final_stock_kl_mean": 167.33666666666676,
+        "node_id": "DEP_PIC",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "regional_depot"
+      },
+      {
+        "final_stock_kl_mean": 1412.6466666666663,
+        "node_id": "TERM_LYT",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "import_terminal"
+      },
+      {
+        "final_stock_kl_mean": 2489.8966666666665,
+        "node_id": "TERM_TRG",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "import_terminal"
+      },
+      {
+        "final_stock_kl_mean": 1155.6466666666668,
+        "node_id": "TERM_WLG",
+        "stock_zero_hours_mean": 0.0,
+        "tier": "import_terminal"
+      }
+    ],
+    "edges": [
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "COAST_LYT_DUN",
+        "edge_type": "coastal_shipping"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "COAST_TRG_WLG",
+        "edge_type": "coastal_shipping"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "COAST_WLG_DUN",
+        "edge_type": "coastal_shipping"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "COAST_WLG_LYT",
+        "edge_type": "coastal_shipping"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "FERRY_COOK_STRAIT",
+        "edge_type": "ferry"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_AKL_HAM",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_AKL_HOSP",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_CHC_DUN",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_CHC_EMRG",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_CHC_HOSP",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_CHC_TIM",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_DUN_FRT",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_HAM_FRT",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_HAM_NAP",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_HAM_NPL",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_LYT_CHC",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_NAP_EMRG",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_NAP_WLG",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_NPL_ESS",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_NPL_WLG",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_PIC_CHC",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_PIC_NSN",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_TIM_DUN",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_TRG_AKL",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_TRG_HAM",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_TRG_NAP",
+        "edge_type": "road"
+      },
+      {
+        "blocked_attempt_count_mean": 0.0,
+        "blocked_hours_mean": 0.0,
+        "degraded_hours_mean": 0.0,
+        "detour_hours_mean": 0.0,
+        "edge_id": "RD_WLG_TEL",
+        "edge_type": "road"
+      }
+    ],
+    "ferry_coastal": [
+      {
+        "coastal_voyages_mean": 0.0,
+        "edge_id": "FERRY_COOK_STRAIT",
+        "edge_type": "ferry",
+        "ferry_transits_mean": 0.8333333333333334,
+        "ferry_wait_h_mean": 0.0
+      },
+      {
+        "coastal_voyages_mean": 0.0,
+        "edge_id": "COAST_LYT_DUN",
+        "edge_type": "coastal_shipping",
+        "ferry_transits_mean": 0.0,
+        "ferry_wait_h_mean": 0.0
+      },
+      {
+        "coastal_voyages_mean": 0.0,
+        "edge_id": "COAST_TRG_WLG",
+        "edge_type": "coastal_shipping",
+        "ferry_transits_mean": 0.0,
+        "ferry_wait_h_mean": 0.0
+      },
+      {
+        "coastal_voyages_mean": 0.0,
+        "edge_id": "COAST_WLG_DUN",
+        "edge_type": "coastal_shipping",
+        "ferry_transits_mean": 0.0,
+        "ferry_wait_h_mean": 0.0
+      },
+      {
+        "coastal_voyages_mean": 0.0,
+        "edge_id": "COAST_WLG_LYT",
+        "edge_type": "coastal_shipping",
+        "ferry_transits_mean": 0.0,
+        "ferry_wait_h_mean": 0.0
+      }
+    ],
+    "ferry_coastal_summary": {
+      "coastal_voyages_mean": 0.0,
+      "ferry_transits_mean": 0.8333333333333334,
+      "ferry_wait_h_mean": 0.0
+    },
+    "loading_bays": [
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "BULK_AKL",
+        "tier": "bulk_storage"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "BULK_DUN",
+        "tier": "bulk_storage"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "DEP_CHC",
+        "tier": "regional_depot"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "DEP_HAM",
+        "tier": "regional_depot"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "DEP_NAP",
+        "tier": "regional_depot"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "DEP_NPL",
+        "tier": "regional_depot"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "DEP_PIC",
+        "tier": "regional_depot"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "TERM_LYT",
+        "tier": "import_terminal"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "TERM_TRG",
+        "tier": "import_terminal"
+      },
+      {
+        "bay_wait_h_mean": 0.0,
+        "node_id": "TERM_WLG",
+        "tier": "import_terminal"
+      }
+    ]
+  },
+  "demand_by_priority": {
+    "1": {
+      "demanded_kl_mean": 854.4000000000003,
+      "met_kl_mean": 854.4000000000003,
+      "unmet_kl_cvar90": 0.0,
+      "unmet_kl_mcse": 0.0,
+      "unmet_kl_mean": 0.0,
+      "unmet_kl_p90": 0.0,
+      "unmet_share_cvar90": 0.0,
+      "unmet_share_mcse": 0.0,
+      "unmet_share_mean": 0.0,
+      "unmet_share_p90": 0.0
+    },
+    "2": {
+      "demanded_kl_mean": 518.3999999999995,
+      "met_kl_mean": 518.2166666666661,
+      "unmet_kl_cvar90": 1.8333333333333435,
+      "unmet_kl_mcse": 0.13235995273542017,
+      "unmet_kl_mean": 0.18333333333333435,
+      "unmet_kl_p90": 0.0,
+      "unmet_share_cvar90": 0.0035365226337448785,
+      "unmet_share_mcse": 0.0002553239829001163,
+      "unmet_share_mean": 0.00035365226337448784,
+      "unmet_share_p90": 0.0
+    },
+    "3": {
+      "demanded_kl_mean": 249.60000000000042,
+      "met_kl_mean": 249.55333333333377,
+      "unmet_kl_cvar90": 0.46666666666667544,
+      "unmet_kl_mcse": 0.04666666666666754,
+      "unmet_kl_mean": 0.04666666666666754,
+      "unmet_kl_p90": 0.0,
+      "unmet_share_cvar90": 0.0018696581196581518,
+      "unmet_share_mcse": 0.0001869658119658152,
+      "unmet_share_mean": 0.00018696581196581518,
+      "unmet_share_p90": 0.0
+    }
+  },
+  "demanded_total_kl_mean": 1622.4000000000005,
+  "fleet_utilization": {
+    "mcse": 0.0021813600474009224,
+    "mean": 0.3593576083835042,
+    "p05": 0.3369222145207515,
+    "p95": 0.3747326104797284
+  },
+  "horizon_h": 96.0,
+  "intervention_cost_nzd": {
+    "coastal_shipping_mean": 0.0,
+    "demand_prioritisation_mean": 0.0,
+    "extra_commercial_tankers_mean": 0.0,
+    "nzdf_assets_mean": 0.0,
+    "stock_prepositioning_mean": 0.0,
+    "total_mcse": 0.0,
+    "total_mean": 0.0
+  },
+  "mass_balance": {
+    "all_passed": true,
+    "max_abs_error_kl": 1.8189894035458565e-12
+  },
+  "met_demand_total_kl_mean": 1622.1700000000005,
+  "operational_feasibility_score": {
+    "blocked_origin_counts_by_customer_mean": {
+      "CUST_AKL_HOSP": {
+        "corridor_island": 0.0,
+        "driver_shift": 0.0,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_CHC_EMRG": {
+        "corridor_island": 0.0,
+        "driver_shift": 1.0666666666666667,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_CHC_HOSP": {
+        "corridor_island": 0.0,
+        "driver_shift": 0.16666666666666666,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_DUN_FRT": {
+        "corridor_island": 0.0,
+        "driver_shift": 1.4666666666666666,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_HAM_FRT": {
+        "corridor_island": 0.0,
+        "driver_shift": 0.6333333333333333,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_NAP_EMRG": {
+        "corridor_island": 0.0,
+        "driver_shift": 1.8666666666666667,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_NPL_ESS": {
+        "corridor_island": 0.0,
+        "driver_shift": 3.7333333333333334,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_NSN_FOOD": {
+        "corridor_island": 0.0,
+        "driver_shift": 1.9333333333333333,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_TIM_ESS": {
+        "corridor_island": 0.0,
+        "driver_shift": 1.8333333333333333,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      },
+      "CUST_WLG_TEL": {
+        "corridor_island": 0.0,
+        "driver_shift": 0.0,
+        "loading_bay_power": 0.0,
+        "tanker_capacity": 0.0
+      }
+    },
+    "blocked_origin_counts_mean": {
+      "corridor_island": 0.0,
+      "driver_shift": 12.7,
+      "loading_bay_power": 0.0,
+      "tanker_capacity": 0.0
+    },
+    "blocked_origin_counts_unit": "customer_origin_epochs_per_replication",
+    "capacity_constraint": {
+      "blocked_origin_count_mean": 0.0,
+      "note": "Clamped by GreedyPriorityDispatchPolicy (qty <= tanker.capacity_kl); still explicitly checked in validate_dispatch_feasibility.",
+      "satisfied_by_construction": true
+    },
+    "feasible_dispatches_mean": 55.6,
+    "mcse": 0.007205129421351333,
+    "mean": 0.9793176365195422,
+    "min": 0.8088235294117647,
+    "unserved_attempts_mean": 1.2666666666666666
+  },
+  "replications": 30,
+  "stockout_hours": {
+    "by_priority_mcse": {
+      "1": 0.0,
+      "2": 0.11825681515034098,
+      "3": 0.06666666666666665
+    },
+    "by_priority_mean": {
+      "1": 0.0,
+      "2": 0.16666666666666666,
+      "3": 0.06666666666666667
+    },
+    "total_cvar90": 2.3333333333333335,
+    "total_mcse": 0.1329015998738997,
+    "total_mean": 0.23333333333333334,
+    "total_p90": 0.20000000000000284
+  },
+  "time_to_first_delivery": {
+    "hazard_onset_h": null,
+    "p1_mean_time_from_hazard_onset_h": null,
+    "p1_mean_time_from_hazard_onset_mcse": null,
+    "p1_mean_time_from_t0_h": 8.837580345946378,
+    "p1_mean_time_from_t0_mcse": 0.09739562590681387,
+    "per_customer": {
+      "CUST_AKL_HOSP": {
+        "censored_mean_time_h": 10.00294106394702,
+        "delivered_rate": 1.0,
+        "mean_time_h": 10.00294106394702,
+        "p90_time_h": 10.029185852643538,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 1,
+        "undelivered_replications": 0
+      },
+      "CUST_CHC_EMRG": {
+        "censored_mean_time_h": 8.738246338180598,
+        "delivered_rate": 1.0,
+        "mean_time_h": 8.738246338180598,
+        "p90_time_h": 8.775016520240746,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 1,
+        "undelivered_replications": 0
+      },
+      "CUST_CHC_HOSP": {
+        "censored_mean_time_h": 5.925736940421888,
+        "delivered_rate": 1.0,
+        "mean_time_h": 5.925736940421888,
+        "p90_time_h": 5.948611217804205,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 1,
+        "undelivered_replications": 0
+      },
+      "CUST_DUN_FRT": {
+        "censored_mean_time_h": 9.71454303050492,
+        "delivered_rate": 1.0,
+        "mean_time_h": 9.71454303050492,
+        "p90_time_h": 9.744553617489368,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 2,
+        "undelivered_replications": 0
+      },
+      "CUST_HAM_FRT": {
+        "censored_mean_time_h": 10.887420691385975,
+        "delivered_rate": 1.0,
+        "mean_time_h": 10.887420691385975,
+        "p90_time_h": 11.562304779915195,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 2,
+        "undelivered_replications": 0
+      },
+      "CUST_NAP_EMRG": {
+        "censored_mean_time_h": 8.752150518297414,
+        "delivered_rate": 1.0,
+        "mean_time_h": 8.752150518297414,
+        "p90_time_h": 8.994319231486982,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 1,
+        "undelivered_replications": 0
+      },
+      "CUST_NPL_ESS": {
+        "censored_mean_time_h": 14.369403882506644,
+        "delivered_rate": 1.0,
+        "mean_time_h": 14.369403882506644,
+        "p90_time_h": 14.752985966924546,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 3,
+        "undelivered_replications": 0
+      },
+      "CUST_NSN_FOOD": {
+        "censored_mean_time_h": 11.278090330120666,
+        "delivered_rate": 1.0,
+        "mean_time_h": 11.278090330120666,
+        "p90_time_h": 11.04842629630594,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 2,
+        "undelivered_replications": 0
+      },
+      "CUST_TIM_ESS": {
+        "censored_mean_time_h": 11.929724467945928,
+        "delivered_rate": 1.0,
+        "mean_time_h": 11.929724467945928,
+        "p90_time_h": 12.158296086074241,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 3,
+        "undelivered_replications": 0
+      },
+      "CUST_WLG_TEL": {
+        "censored_mean_time_h": 10.768826868884975,
+        "delivered_rate": 1.0,
+        "mean_time_h": 10.768826868884975,
+        "p90_time_h": 15.307779972112616,
+        "post_onset_delivered_rate": null,
+        "post_onset_mean_time_h": null,
+        "post_onset_p90_time_h": null,
+        "priority_tier": 1,
+        "undelivered_replications": 0
+      }
+    },
+    "undelivered_count_mean": 0.0
+  },
+  "unmet_demand_total_kl": {
+    "cvar90": 2.300000000000019,
+    "mcse": 0.13822769820742967,
+    "mean": 0.23000000000000187,
+    "p90": 0.14000000000000462
+  }
+}
