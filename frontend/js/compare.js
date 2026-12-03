@@ -2,7 +2,7 @@
  * CRN paired scenario comparison table renderer driven by POST /compare.
  */
 
-import { deltaDirectionMeta, escapeHtml, fmtNum } from "./format.js";
+import { deltaDirectionMeta, escapeHtml, fmtNum, formatPolicyLabel } from "./format.js";
 
 const METRIC_LABELS = [
   { key: "unmet_demand_total_kl", label: "Total Unmet Diesel (kL)", decimals: 2, scale: 1 },
@@ -55,9 +55,9 @@ export function renderCompareTableHtml(compareResponse) {
   return `
     <div class="compare-header">
       <div>
-        <strong>Run A:</strong> ${escapeHtml(run_a.scenario_name || run_a.run_id)} (<code>${escapeHtml(run_a.run_id)}</code>)
+        <strong>Run A:</strong> ${escapeHtml(run_a.scenario_name || run_a.run_id)} [${escapeHtml(formatPolicyLabel(run_a.policy))}] (<code>${escapeHtml(run_a.run_id)}</code>)
         &rarr;
-        <strong>Run B:</strong> ${escapeHtml(run_b.scenario_name || run_b.run_id)} (<code>${escapeHtml(run_b.run_id)}</code>)
+        <strong>Run B:</strong> ${escapeHtml(run_b.scenario_name || run_b.run_id)} [${escapeHtml(formatPolicyLabel(run_b.policy))}] (<code>${escapeHtml(run_b.run_id)}</code>)
       </div>
       <div>${crnBadge}</div>
     </div>

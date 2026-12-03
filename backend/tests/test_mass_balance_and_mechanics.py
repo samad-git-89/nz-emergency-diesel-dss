@@ -288,12 +288,15 @@ def test_dispatch_policy_interface_and_optimization_stub() -> None:
     assert issubclass(GreedyPriorityDispatchPolicy, DispatchPolicy)
     assert issubclass(OptimizationDispatchPolicy, DispatchPolicy)
 
-    stub = OptimizationDispatchPolicy()
+    opt = OptimizationDispatchPolicy()
     doc = (OptimizationDispatchPolicy.__doc__ or "").lower()
     assert "milp" in doc or "mixed-integer" in doc
-    assert "or-tools" in doc or "pulp" in doc
-    with pytest.raises(NotImplementedError):
-        stub.select_dispatches(None, None, {})  # type: ignore[arg-type]
+    assert "pulp" in doc or "cbc" in doc
+    cfg = deepcopy(load_scenario(DATA_DIR / "scenarios" / "baseline.yaml"))
+    cfg["simulation"]["replications"] = 1
+    cfg["simulation"]["horizon_h"] = 24.0
+    res = run_single_replication(cfg, replication_idx=0, data_dir=DATA_DIR, policy=opt)
+    assert res["summary"]["mass_balance"]["abs_error_kl"] <= 1e-6
 
 
 def test_compute_mass_balance_helper_directly() -> None:

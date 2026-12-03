@@ -84,7 +84,7 @@ class DemandPrioritisationOverride(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     enabled: bool | None = None
-    policy_name: Literal["priority_greedy", "optimization_stub"] | None = None
+    policy_name: Literal["priority_greedy", "optimization_milp", "optimization_stub"] | None = None
     priority_weights: dict[int, float] | None = None
     fixed_cost_nzd: float | None = Field(default=None, ge=0.0)
     hourly_cost_nzd: float | None = Field(default=None, ge=0.0)
@@ -161,6 +161,12 @@ class AssumptionsOverride(BaseModel):
     urgent_autonomy_threshold_h: float | None = Field(default=None, ge=1.0, le=72.0)
     reorder_autonomy_threshold_h: float | None = Field(default=None, ge=1.0, le=120.0)
     reorder_fill_fraction: float | None = Field(default=None, ge=0.05, le=1.0)
+    opt_solver: Literal["highs", "cbc"] | None = None
+    opt_lookahead_h: float | None = Field(default=None, ge=1.0, le=120.0)
+    opt_buffer_weight_fraction: float | None = Field(default=None, ge=0.0, le=2.0)
+    opt_cross_island_penalty: float | None = Field(default=None, ge=0.0, le=50.0)
+    opt_urgency_rules: bool | None = None
+    opt_match_greedy_rest: bool | None = None
 
 
 class DisruptionItemOverride(BaseModel):
@@ -188,7 +194,7 @@ class ScenarioRunRequest(BaseModel):
     replications: int = Field(default=DEFAULT_REPLICATIONS, ge=1, le=MAX_REPLICATIONS)
     base_seed: int | None = Field(default=None, ge=0, le=2_147_483_647)
     horizon_h: float | None = Field(default=None, ge=MIN_HORIZON_H, le=MAX_HORIZON_H)
-    policy: Literal["priority_greedy", "optimization_stub"] | None = None
+    policy: Literal["priority_greedy", "optimization_milp", "optimization_stub"] | None = None
     interventions: InterventionsOverride | None = None
     assumptions: AssumptionsOverride | None = None
     disruptions: DisruptionsOverride | None = None
@@ -487,7 +493,13 @@ class JobManager:
 
         if req.policy is not None:
             dp_cfg = config.setdefault("interventions", {}).setdefault("demand_prioritisation", {})
-            dp_cfg["policy_name"] = req.policy
+            dp_cfg["policy_name"] = (
+                "optimization_milp" if req.policy == "optimization_stub" else req.policy
+            )
+        else:
+            dp_cfg = config.get("interventions", {}).get("demand_prioritisation", {})
+            if dp_cfg.get("policy_name") == "optimization_stub":
+                dp_cfg["policy_name"] = "optimization_milp"
 
         # Canonical config hash over the full resolved configuration (excluding base_seed,
         # which is paired alongside config_hash as the (config_hash, base_seed) cache key).

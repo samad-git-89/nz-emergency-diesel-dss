@@ -293,6 +293,9 @@ class EvaluationStore:
             raise ValueError(
                 "session_id must be 4–40 characters matching [A-Za-z0-9_-]."
             )
+        label_clean = label.strip() or None if label is not None else None
+        scenario_clean = scenario_id.strip() or None if scenario_id is not None else None
+        run_clean = run_id.strip() or None if run_id is not None else None
         created_at = _utc_now_iso()
         with self._lock, self._connect() as conn:
             existing = conn.execute(
@@ -305,13 +308,13 @@ class EvaluationStore:
                 INSERT INTO sessions (session_id, label, scenario_id, run_id, created_at, active)
                 VALUES (?, ?, ?, ?, ?, 1)
                 """,
-                (sid, label, scenario_id, run_id, created_at),
+                (sid, label_clean, scenario_clean, run_clean, created_at),
             )
         return {
             "session_id": sid,
-            "label": label,
-            "scenario_id": scenario_id,
-            "run_id": run_id,
+            "label": label_clean,
+            "scenario_id": scenario_clean,
+            "run_id": run_clean,
             "created_at": created_at,
             "active": True,
         }
@@ -432,8 +435,10 @@ class EvaluationStore:
                     f"Duplicate submission rejected for participant_code '{part['participant_code']}'."
                 )
 
-            scenario_id = req.scenario_id if req.scenario_id is not None else sess["scenario_id"]
-            run_id = req.run_id if req.run_id is not None else sess["run_id"]
+            req_scen = req.scenario_id.strip() or None if req.scenario_id is not None else None
+            req_run = req.run_id.strip() or None if req.run_id is not None else None
+            scenario_id = req_scen if req_scen is not None else sess["scenario_id"]
+            run_id = req_run if req_run is not None else sess["run_id"]
 
             conn.execute(
                 """

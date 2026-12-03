@@ -51,7 +51,8 @@ export function hydrateControlsFromScenario(dom, detail) {
   const ec = iv.extra_commercial_tankers || {};
   const nz = iv.nzdf_assets || {};
 
-  dom.policySelect.value = dp.policy_name || "priority_greedy";
+  const rawPol = dp.policy_name || "priority_greedy";
+  dom.policySelect.value = rawPol === "optimization_stub" ? "optimization_milp" : rawPol;
   dom.ivPreposCheck.checked = Boolean(sp.enabled);
   dom.ivCoastalCheck.checked = Boolean(cs.enabled);
   dom.ivExtraTankersCheck.checked = Boolean(ec.enabled);

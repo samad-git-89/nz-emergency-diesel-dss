@@ -3,7 +3,7 @@
  * OFS & blocking diagnostics, metadata, and export links.
  */
 
-import { escapeHtml, fmtCurrencyNzd, fmtMeanMcse, fmtNum } from "./format.js";
+import { escapeHtml, fmtCurrencyNzd, fmtMeanMcse, fmtNum, formatPolicyLabel } from "./format.js";
 import { getExportUrl } from "./api.js";
 
 /**
@@ -129,6 +129,7 @@ export function renderKpiCardsHtml(kpisResponse) {
       <div class="run-meta-strip">
         <span><strong>Run:</strong> ${runId}</span>
         <span><strong>Scenario:</strong> ${escapeHtml(metadata.scenario_title || metadata.scenario_name || "")}</span>
+        <span><strong>Policy:</strong> <span class="badge badge-policy">${escapeHtml(formatPolicyLabel(metadata.policy))}</span></span>
         <span><strong>Reps:</strong> ${escapeHtml(metadata.replications)}</span>
         <span><strong>Seed:</strong> ${escapeHtml(metadata.base_seed)}</span>
         <span><strong>Horizon:</strong> ${fmtNum(metadata.horizon_h, 0)} h</span>

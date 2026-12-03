@@ -127,12 +127,12 @@ curl.exe -s http://127.0.0.1:8000/gis/validate
    $env:DSS_FACILITATOR_TOKEN = "choose-a-strong-session-token"
    & "C:\Users\samad.a\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\python.exe" -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
    ```
-2. **Create a workshop evaluation session ID:**
+2. **Create a workshop evaluation session ID (optionally linked to a `scenario_id` and dashboard `run_id`):**
    ```powershell
    curl.exe -s -X POST http://127.0.0.1:8000/api/evaluation/sessions `
      -H "Content-Type: application/json" `
      -H "X-Facilitator-Token: $env:DSS_FACILITATOR_TOKEN" `
-     -d '{"label":"CDEM Tabletop Workshop","scenario_id":"north_island_cyclone"}'
+     -d '{"label":"CDEM Tabletop Workshop","scenario_id":"north_island_cyclone","run_id":"<RUN_ID>"}'
    ```
 3. **Share the separate evaluation URL and Session ID with participants:**
    - Main DSS dashboard: `http://127.0.0.1:8000/` (contains no evaluation links).
@@ -157,8 +157,8 @@ curl.exe -s http://127.0.0.1:8000/gis/validate
 - [x] **Phase 2a:** Full Python SimPy discrete-event engine (`network.py`, `entities.py`, `disruptions.py`, `policies.py`, `kpis.py`, `runner.py`), spec-first `pytest` verification suite, and baseline regression fixture (`seed=1001`).
 - [x] **Phase 2b:** FastAPI backend (`api.py`) with async background jobs, `(config_hash, base_seed)` cache, Pydantic validation, `/state?t=` map snapshots, CSV/JSON export, plus `gis_utils.py` ingestion/validation and API/GIS contract tests.
 - [x] **Phase 3:** Offline modular vanilla JS + local Leaflet `1.9.4` dashboard (`frontend/index.html`) served by FastAPI, with polyline-snapped tanker playback, OKABE-ITO dual-encoded layers, disruption/intervention overrides, progress bar, SVG percentile timelines, and CRN compare table.
-- [x] **Phase 4:** Separate practitioner evaluation backend & UI (`evaluation.py` + `evaluation.html` mounted at `/evaluation`), standard Brooke (1996) SUS scoring, separate 4 domain Likert items, null-default validation, isolated SQLite storage, and token-gated anonymised JSON/CSV export.
-- [x] **Phase 5:** End-to-end verification across clean state, full `pytest` & `node --test` suites, and live browser E2E check.
+- [x] **Phase 4:** Separate practitioner evaluation backend & UI (`evaluation.py` + `evaluation.html` mounted at `/evaluation`), standard Brooke (1996) SUS scoring, separate 4 domain Likert items, null-default validation, isolated SQLite storage, and token-gated anonymised JSON/CSV export linked by `session_id`, `scenario_id`, and `run_id`.
+- [x] **Phase 5:** Rolling-horizon MILP `OptimizationDispatchPolicy` (`pulp>=2.8,<3.0` + CBC) with timeout/error greedy fallback, formal formulation in `ASSUMPTIONS.md`, API/UI policy selection (`priority_greedy` vs `optimization_milp`), `N=100` CRN benchmark, and full `pytest` & `node --test` verification.
 
 ---
 

@@ -302,7 +302,7 @@ def _select_policy(config: dict[str, Any], policy: DispatchPolicy | None) -> Dis
     )
     if policy_name == "priority_greedy":
         return GreedyPriorityDispatchPolicy()
-    if policy_name == "optimization_stub":
+    if policy_name in {"optimization_milp", "optimization_stub"}:
         from backend.engine.policies import OptimizationDispatchPolicy
 
         return OptimizationDispatchPolicy()
@@ -429,6 +429,8 @@ def run_single_replication(
 
     ofs_tracker = OFSTracker()
     active_policy = _select_policy(config, policy)
+    if hasattr(active_policy, "set_event_logger"):
+        active_policy.set_event_logger(log_event)
 
     # Ship resupply processes.
     def _ship_resupply_proc(node_id: str):

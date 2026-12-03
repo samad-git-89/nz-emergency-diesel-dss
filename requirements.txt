@@ -2,6 +2,7 @@
 simpy>=4.1.1
 networkx>=3.2
 numpy>=1.26
+scipy>=1.11
 
 # API and configuration
 fastapi>=0.111
@@ -18,6 +19,8 @@ pyshp>=2.3
 pytest>=8.0
 httpx>=0.27
 
+# MILP optimization dispatch policy (PuLP 2.x bundles CBC solver)
+pulp>=2.8,<3.0
+
 # Optional extras (not required for core prototype):
 # osmnx>=1.9          # For OSMnx graph extraction (OSM data is ODbL)
-# pulp>=2.8           # Or ortools>=9.9 for OptimizationDispatchPolicy

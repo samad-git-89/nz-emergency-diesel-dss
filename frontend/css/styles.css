@@ -543,6 +543,7 @@ body {
 }
 .badge-ok { background: #ecfdf5; color: #065f46; border: 1px solid var(--oi-green); }
 .badge-warn { background: #fff7ed; color: #9a3412; border: 1px solid var(--oi-vermilion); }
+.badge-policy { background: #eff6ff; color: #1e3a8a; border: 1px solid var(--oi-blue); }
 
 .compare-header {
   display: flex;

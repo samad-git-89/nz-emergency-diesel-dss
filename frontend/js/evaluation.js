@@ -190,6 +190,8 @@ async function initEvaluation() {
       evalState.participantCode = res.participant_code;
       evalState.consentAt = res.consent_acknowledged_at;
       document.getElementById("qSessionBadge").textContent = evalState.sessionId;
+      document.getElementById("qScenarioBadge").textContent = evalState.scenarioId || "N/A";
+      document.getElementById("qRunIdBadge").textContent = evalState.runId || "N/A";
       document.getElementById("qParticipantBadge").textContent = evalState.participantCode;
       document.getElementById("qConsentAtBadge").textContent = evalState.consentAt;
       showStage("stageQuestionnaire");

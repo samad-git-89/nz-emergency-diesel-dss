@@ -18,7 +18,7 @@ import {
 import { renderTimelines } from "./charts.js";
 import { renderComparison } from "./compare.js";
 import { buildScenarioRunPayload, hydrateControlsFromScenario } from "./controls.js";
-import { escapeHtml, fmtNum } from "./format.js";
+import { escapeHtml, fmtNum, formatPolicyLabel } from "./format.js";
 import { renderKpis } from "./kpis.js";
 import { DieselMapController } from "./map.js";
 
@@ -152,7 +152,7 @@ function updateCompareSelectors(dom) {
   const opts = state.completedRuns
     .map(
       (r) =>
-        `<option value="${escapeHtml(r.run_id)}">${escapeHtml(r.scenario_name)} | seed=${escapeHtml(r.base_seed)} | N=${escapeHtml(r.replications)} (${escapeHtml(r.run_id.slice(0, 8))})</option>`
+        `<option value="${escapeHtml(r.run_id)}">${escapeHtml(r.scenario_name)} | ${escapeHtml(formatPolicyLabel(r.policy))} | seed=${escapeHtml(r.base_seed)} | N=${escapeHtml(r.replications)} (${escapeHtml(r.run_id.slice(0, 8))})</option>`
     )
     .join("");
   const prevA = dom.compareSelectA.value;

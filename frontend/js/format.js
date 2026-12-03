@@ -218,3 +218,10 @@ export function deltaDirectionMeta(metricKey, deltaVal) {
     ? { badgeClass: "delta-improved", text: higherIsBetter ? "▲ Higher (better)" : "▼ Reduced (better)" }
     : { badgeClass: "delta-worse", text: higherIsBetter ? "▼ Lower (worse)" : "▲ Increased (worse)" };
 }
+
+export function formatPolicyLabel(policyCode) {
+  if (policyCode === "optimization_milp" || policyCode === "optimization_stub") {
+    return "Rolling-Horizon MILP (PuLP/CBC)";
+  }
+  return "Priority Greedy (Baseline)";
+}

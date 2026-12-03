@@ -134,6 +134,7 @@ test("KPI cards and comparison table render MCSE, P90, CVaR90, onset time, and p
       run_id: "abc123def456",
       scenario_name: "north_island_cyclone",
       scenario_title: "North Island Cyclone",
+      policy: "optimization_milp",
       replications: 100,
       base_seed: 1001,
       horizon_h: 96,
@@ -193,10 +194,11 @@ test("KPI cards and comparison table render MCSE, P90, CVaR90, onset time, and p
   assert.match(kpiHtml, /customer_origin_epochs_per_replication/);
   assert.match(kpiHtml, /Export CSV/);
   assert.match(kpiHtml, /Export JSON/);
+  assert.match(kpiHtml, /Rolling-Horizon MILP \(PuLP\/CBC\)/);
 
   const cmpHtml = renderCompareTableHtml({
-    run_a: { run_id: "r1", scenario_name: "north_island_cyclone", base_seed: 1001 },
-    run_b: { run_id: "r2", scenario_name: "north_island_cyclone_interventions", base_seed: 1001 },
+    run_a: { run_id: "r1", scenario_name: "north_island_cyclone", policy: "priority_greedy", base_seed: 1001 },
+    run_b: { run_id: "r2", scenario_name: "north_island_cyclone", policy: "optimization_milp", base_seed: 1001 },
     crn_paired: true,
     warnings: [],
     comparison: {
@@ -208,6 +210,8 @@ test("KPI cards and comparison table render MCSE, P90, CVaR90, onset time, and p
     },
   });
   assert.match(cmpHtml, /CRN PAIRED/);
+  assert.match(cmpHtml, /Priority Greedy \(Baseline\)/);
+  assert.match(cmpHtml, /Rolling-Horizon MILP \(PuLP\/CBC\)/);
   assert.match(cmpHtml, /-10\.50 ± 0\.80/);
   assert.match(cmpHtml, /Reduced \(better\)/);
   assert.match(cmpHtml, /Added cost/);

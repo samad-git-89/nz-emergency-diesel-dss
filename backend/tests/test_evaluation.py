@@ -236,3 +236,76 @@ def test_export_unavailable_when_facilitator_token_unset(
     with TestClient(app) as client:
         resp = client.get("/api/evaluation/export")
         assert resp.status_code == 503
+
+
+def test_facilitator_session_links_scenario_and_run_id_in_export(tmp_path: Path) -> None:
+    db_path = tmp_path / "eval_run_link.sqlite3"
+    app = create_app(evaluation_db_path=db_path, facilitator_token="fac-link-token")
+    with TestClient(app) as client:
+        sess = client.post(
+            "/api/evaluation/sessions",
+            json={
+                "session_id": "LINKED-01",
+                "label": "Run-linked workshop",
+                "scenario_id": "north_island_cyclone",
+                "run_id": "run_abc123",
+            },
+            headers={"X-Facilitator-Token": "fac-link-token"},
+        )
+        assert sess.status_code == 201
+        assert sess.json()["scenario_id"] == "north_island_cyclone"
+        assert sess.json()["run_id"] == "run_abc123"
+
+        ver = client.post("/api/evaluation/sessions/verify", json={"session_id": "LINKED-01"})
+        assert ver.status_code == 200
+        assert ver.json()["session"]["scenario_id"] == "north_island_cyclone"
+        assert ver.json()["session"]["run_id"] == "run_abc123"
+
+        consent = client.post(
+            "/api/evaluation/consent",
+            json={"session_id": "LINKED-01", "consent_acknowledged": True},
+        )
+        assert consent.status_code == 201
+        assert consent.json()["run_id"] == "run_abc123"
+        pcode = consent.json()["participant_code"]
+
+        # Participant leaves scenario_id and run_id blank -> inherits facilitator session link.
+        sub = client.post(
+            "/api/evaluation/responses",
+            json={
+                "session_id": "LINKED-01",
+                "participant_code": pcode,
+                "scenario_id": "   ",
+                "run_id": "",
+                "participant_role": "Fuel Sector / Logistics Operations",
+                "sus_responses": [4, 2, 4, 2, 4, 2, 4, 2, 4, 2],
+                "domain_responses": {
+                    "decision_realism": 4,
+                    "algorithmic_transparency": 4,
+                    "institutional_fit": 4,
+                    "decision_usefulness": 4,
+                },
+            },
+        )
+        assert sub.status_code == 201
+        assert sub.json()["scenario_id"] == "north_island_cyclone"
+        assert sub.json()["run_id"] == "run_abc123"
+
+        exp_json = client.get(
+            "/api/evaluation/export",
+            params={"format": "json", "session_id": "LINKED-01"},
+            headers={"X-Facilitator-Token": "fac-link-token"},
+        ).json()
+        assert exp_json["count"] == 1
+        assert exp_json["responses"][0]["scenario_id"] == "north_island_cyclone"
+        assert exp_json["responses"][0]["run_id"] == "run_abc123"
+
+        exp_csv = client.get(
+            "/api/evaluation/export",
+            params={"format": "csv", "session_id": "LINKED-01"},
+            headers={"X-Facilitator-Token": "fac-link-token"},
+        ).text
+        rows = list(csv.DictReader(io.StringIO(exp_csv)))
+        assert len(rows) == 1
+        assert rows[0]["scenario_id"] == "north_island_cyclone"
+        assert rows[0]["run_id"] == "run_abc123"
