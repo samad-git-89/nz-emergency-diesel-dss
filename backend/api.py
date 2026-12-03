@@ -13,6 +13,7 @@ import importlib.metadata
 import io
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -29,6 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from backend.engine.entities import load_geojson_entities
 from backend.engine.kpis import compare_runs
 from backend.engine.runner import DEFAULT_DATA_DIR, SimulationResult, load_scenario, run_simulation
+from backend.evaluation import DEFAULT_EVALUATION_DB_PATH, register_evaluation_routes
 from backend.gis_utils import load_geojson_layers, validate_geojson_directory
 
 DEFAULT_BASE_DIR: Path = DEFAULT_DATA_DIR.parent
@@ -690,12 +692,20 @@ def create_app(
     data_dir: Path | str = DEFAULT_DATA_DIR,
     scenarios_dir: Path | str = DEFAULT_SCENARIOS_DIR,
     frontend_dir: Path | str = DEFAULT_FRONTEND_DIR,
+    evaluation_db_path: Path | str | None = None,
+    facilitator_token: str | None = None,
     max_workers: int = 2,
 ) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     resolved_data_dir = Path(data_dir)
     resolved_scenarios_dir = Path(scenarios_dir)
     resolved_frontend_dir = Path(frontend_dir)
+    env_eval_db = os.environ.get("EVALUATION_DB_PATH")
+    resolved_eval_db = Path(
+        evaluation_db_path
+        if evaluation_db_path is not None
+        else (env_eval_db if env_eval_db else DEFAULT_EVALUATION_DB_PATH)
+    )
 
     @asynccontextmanager
     async def lifespan(app_instance: FastAPI):
@@ -933,6 +943,13 @@ def create_app(
         if not index_path.is_file():
             raise HTTPException(status_code=404, detail="Frontend index.html not found.")
         return FileResponse(str(index_path), media_type="text/html")
+
+    register_evaluation_routes(
+        application,
+        db_path=resolved_eval_db,
+        frontend_dir=resolved_frontend_dir,
+        facilitator_token=facilitator_token,
+    )
 
     return application
 

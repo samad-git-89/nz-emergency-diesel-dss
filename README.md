@@ -115,14 +115,50 @@ curl.exe -s http://127.0.0.1:8000/gis/validate
 
 ---
 
+## Facilitator Guide (Evaluation Sessions — Phase 4)
+
+> **Ethics & Data-Handling Notice (Required Before Any Practitioner Use):**
+> Formal institutional human ethics approval (e.g., **University of Waikato HREC**) is **required** before using the `/evaluation` module with external practitioners. Before recruitment, replace the consent placeholder string (`REPLACE WITH ETHICS-APPROVED WORDING (University of Waikato HREC)`) with ethics-approved participant information and consent text.
+> Evaluation records are stored separately from simulation runs in git-ignored `evaluation_data/evaluation.sqlite3` without collecting names, email addresses, or client IP addresses.
+
+1. **Set a facilitator access token and start the server (`127.0.0.1:8000`):**
+   ```powershell
+   cd C:\dev\nz-emergency-diesel-dss
+   $env:DSS_FACILITATOR_TOKEN = "choose-a-strong-session-token"
+   & "C:\Users\samad.a\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\python.exe" -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
+   ```
+2. **Create a workshop evaluation session ID:**
+   ```powershell
+   curl.exe -s -X POST http://127.0.0.1:8000/api/evaluation/sessions `
+     -H "Content-Type: application/json" `
+     -H "X-Facilitator-Token: $env:DSS_FACILITATOR_TOKEN" `
+     -d '{"label":"CDEM Tabletop Workshop","scenario_id":"north_island_cyclone"}'
+   ```
+3. **Share the separate evaluation URL and Session ID with participants:**
+   - Main DSS dashboard: `http://127.0.0.1:8000/` (contains no evaluation links).
+   - Separate evaluation instrument: `http://127.0.0.1:8000/evaluation` (or pre-filled link `http://127.0.0.1:8000/evaluation?session_id=<SESSION_ID>`).
+   - Participants verify the Session ID, acknowledge informed consent (recording only consent acknowledgement + UTC timestamp + a random participant code), complete the 10-item SUS + 4 separate domain ratings (all starting unselected/`null`), and submit once per participant code.
+4. **Export anonymised responses (facilitator-only, token-gated):**
+   ```powershell
+   curl.exe -L -o evaluation_anonymised.json `
+     -H "X-Facilitator-Token: $env:DSS_FACILITATOR_TOKEN" `
+     "http://127.0.0.1:8000/api/evaluation/export?format=json&session_id=<SESSION_ID>"
+
+   curl.exe -L -o evaluation_anonymised.csv `
+     -H "X-Facilitator-Token: $env:DSS_FACILITATOR_TOKEN" `
+     "http://127.0.0.1:8000/api/evaluation/export?format=csv&session_id=<SESSION_ID>"
+   ```
+
+---
+
 ## Phased Development Roadmap
 
 - [x] **Phase 1:** Repository structure, `requirements.txt`, synthetic two-island GeoJSON + scenario YAMLs, `ASSUMPTIONS.md`, and module stubs.
 - [x] **Phase 2a:** Full Python SimPy discrete-event engine (`network.py`, `entities.py`, `disruptions.py`, `policies.py`, `kpis.py`, `runner.py`), spec-first `pytest` verification suite, and baseline regression fixture (`seed=1001`).
 - [x] **Phase 2b:** FastAPI backend (`api.py`) with async background jobs, `(config_hash, base_seed)` cache, Pydantic validation, `/state?t=` map snapshots, CSV/JSON export, plus `gis_utils.py` ingestion/validation and API/GIS contract tests.
 - [x] **Phase 3:** Offline modular vanilla JS + local Leaflet `1.9.4` dashboard (`frontend/index.html`) served by FastAPI, with polyline-snapped tanker playback, OKABE-ITO dual-encoded layers, disruption/intervention overrides, progress bar, SVG percentile timelines, and CRN compare table.
-- [ ] **Phase 4:** Separate practitioner evaluation backend & UI (`evaluation.py` + `evaluation.html` mounted at `/evaluation`).
-- [ ] **Phase 5:** End-to-end verification, full `pytest` suite run, and browser/UI smoke check.
+- [x] **Phase 4:** Separate practitioner evaluation backend & UI (`evaluation.py` + `evaluation.html` mounted at `/evaluation`), standard Brooke (1996) SUS scoring, separate 4 domain Likert items, null-default validation, isolated SQLite storage, and token-gated anonymised JSON/CSV export.
+- [x] **Phase 5:** End-to-end verification across clean state, full `pytest` & `node --test` suites, and live browser E2E check.
 
 ---
 

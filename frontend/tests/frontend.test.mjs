@@ -12,6 +12,7 @@ import { deltaDirectionMeta, edgeStateStyle, nodeVisualMeta } from "../js/format
 import { buildTimelineChartSvg } from "../js/charts.js";
 import { renderKpiCardsHtml } from "../js/kpis.js";
 import { renderCompareTableHtml } from "../js/compare.js";
+import { createEmptyEvaluationState, validateEvaluationState } from "../js/evaluation_logic.js";
 
 test("interpolateAlongPolyline snaps strictly along curved multi-vertex polyline (forward & reversed)", () => {
   // Dogleg route curving North before going East
@@ -210,4 +211,50 @@ test("KPI cards and comparison table render MCSE, P90, CVaR90, onset time, and p
   assert.match(cmpHtml, /-10\.50 ± 0\.80/);
   assert.match(cmpHtml, /Reduced \(better\)/);
   assert.match(cmpHtml, /Added cost/);
+});
+
+test("evaluation form initializes all ratings strictly to null and blocks incomplete or invalid entries", () => {
+  const state = createEmptyEvaluationState();
+  assert.equal(state.participant_role, null);
+  assert.equal(state.sus_responses.length, 10);
+  assert.ok(state.sus_responses.every((v) => v === null));
+  assert.deepEqual(state.domain_responses, {
+    decision_realism: null,
+    algorithmic_transparency: null,
+    institutional_fit: null,
+    decision_usefulness: null,
+  });
+
+  const allowedRoles = ["CDEM / Emergency Management", "Other"];
+  const emptyCheck = validateEvaluationState(state, allowedRoles);
+  assert.equal(emptyCheck.valid, false);
+  assert.ok(emptyCheck.errors.length >= 14);
+
+  // Out-of-range rating blocked
+  const badState = {
+    participant_role: "CDEM / Emergency Management",
+    sus_responses: [5, 1, 5, 1, 5, 1, 5, 1, 5, 6],
+    domain_responses: {
+      decision_realism: 4,
+      algorithmic_transparency: 4,
+      institutional_fit: 4,
+      decision_usefulness: 4,
+    },
+  };
+  assert.equal(validateEvaluationState(badState, allowedRoles).valid, false);
+
+  // Valid complete payload passes
+  const goodState = {
+    participant_role: "CDEM / Emergency Management",
+    sus_responses: [5, 1, 5, 1, 5, 1, 5, 1, 5, 1],
+    domain_responses: {
+      decision_realism: 4,
+      algorithmic_transparency: 5,
+      institutional_fit: 4,
+      decision_usefulness: 5,
+    },
+  };
+  const okCheck = validateEvaluationState(goodState, allowedRoles);
+  assert.equal(okCheck.valid, true);
+  assert.equal(okCheck.errors.length, 0);
 });

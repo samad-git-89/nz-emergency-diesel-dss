@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practitioner Evaluation — Emergency Diesel Supply Resilience DSS</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/evaluation.css" />
+</head>
+<body>
+  <header class="disclaimer-banner" role="banner">
+    <strong>Synthetic illustrative data - not for operational use</strong>
+    <span class="banner-sub">Practitioner Evaluation Instrument (Anonymous · Separate Storage)</span>
+  </header>
+
+  <main class="eval-container">
+    <div id="ethicsNoticeBanner" class="ethics-notice" role="note">
+      Ethics approval is required before any practitioner study use.
+    </div>
+
+    <!-- Gate 1: Facilitator Session ID -->
+    <section id="stageSessionGate" class="panel eval-panel">
+      <h1>1. Session Access Gate</h1>
+      <p class="muted-small">
+        Enter the Session ID created by your workshop facilitator. Do not enter your name, email address,
+        or any personal identifying details anywhere on this form.
+      </p>
+      <label class="field">
+        <span>Facilitator Session ID *</span>
+        <input id="sessionIdInput" type="text" placeholder="e.g. SES-A1B2C3D4" autocomplete="off" />
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Scenario Reference (optional)</span>
+          <input id="scenarioRefInput" type="text" placeholder="e.g. north_island_cyclone" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Run ID Reference (optional)</span>
+          <input id="runRefInput" type="text" placeholder="Optional run ID" autocomplete="off" />
+        </label>
+      </div>
+      <button id="verifySessionBtn" type="button" class="btn btn-primary">Verify Session ID</button>
+      <div id="sessionGateError" class="error-box" role="alert"></div>
+    </section>
+
+    <!-- Gate 2: Informed Consent Acknowledgement -->
+    <section id="stageConsentGate" class="panel eval-panel" hidden>
+      <h1>2. Informed Consent Acknowledgement</h1>
+      <p class="muted-small">Session: <strong id="consentSessionLabel"></strong></p>
+
+      <div id="consentPlaceholderText" class="consent-box">
+        REPLACE WITH ETHICS-APPROVED WORDING (University of Waikato HREC)
+      </div>
+
+      <p class="muted-small">
+        Data minimisation notice: This instrument records only your random participant code, that consent was
+        acknowledged, the UTC timestamp, your categorical role, rating responses, and optional anonymised comments.
+        No names, emails, or IP addresses are stored.
+      </p>
+
+      <label class="check-row consent-check-row">
+        <input id="consentAckCheck" type="checkbox" />
+        <span>I have read the participant information above and consent to submit an anonymous evaluation response.</span>
+      </label>
+
+      <button id="proceedConsentBtn" type="button" class="btn btn-primary">Acknowledge Consent &amp; Continue</button>
+      <div id="consentGateError" class="error-box" role="alert"></div>
+    </section>
+
+    <!-- Step 3: Questionnaire (All items null/unselected by default) -->
+    <section id="stageQuestionnaire" class="panel eval-panel" hidden>
+      <h1>3. System Usability &amp; Decision-Support Evaluation</h1>
+      <div class="eval-meta-bar">
+        <span>Session: <strong id="qSessionBadge"></strong></span>
+        <span>Participant Code: <code id="qParticipantBadge"></code></span>
+        <span>Consent Recorded: <span id="qConsentAtBadge"></span></span>
+      </div>
+
+      <form id="evaluationForm" novalidate>
+        <div class="sub-box">
+          <label class="field">
+            <span>Participant Role (categorical, required) *</span>
+            <select id="participantRoleSelect" required></select>
+          </label>
+        </div>
+
+        <h2>Part A — System Usability Scale (Brooke, 1996)</h2>
+        <p class="muted-small">Rate every statement from 1 (Strongly disagree) to 5 (Strongly agree). Every item begins unselected.</p>
+        <div id="susItemsContainer"></div>
+
+        <h2>Part B — Emergency Logistics Domain Assessment (Reported Separately from SUS)</h2>
+        <p class="muted-small">Rate each aspect from 1 (Strongly disagree) to 5 (Strongly agree).</p>
+        <div id="domainItemsContainer"></div>
+
+        <label class="field">
+          <span>Optional Free-Text Comments (please omit any identifying details)</span>
+          <textarea id="evalCommentsInput" rows="4" maxlength="2000" placeholder="Optional feedback on realism, clarity, or tabletop workflow fit..."></textarea>
+        </label>
+
+        <button id="submitEvaluationBtn" type="submit" class="btn btn-primary">Submit Evaluation</button>
+        <div id="formSubmitError" class="error-box" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Completion Confirmation -->
+    <section id="stageComplete" class="panel eval-panel" hidden>
+      <h1>Evaluation Recorded</h1>
+      <p>Thank you. Your anonymised response has been recorded separately from simulation runs.</p>
+      <ul class="done-summary">
+        <li>Participant Code: <code id="doneParticipantCode"></code></li>
+        <li>Session ID: <strong id="doneSessionId"></strong></li>
+        <li>Computed SUS Score (0–100): <strong id="doneSusScore"></strong></li>
+        <li>Recorded At (UTC): <span id="doneSubmittedAt"></span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="/js/evaluation.js"></script>
+</body>
+</html>

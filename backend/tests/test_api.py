@@ -436,8 +436,8 @@ def test_scenario_detail_gis_layers_and_offline_frontend_routes() -> None:
         assert leaflet_js.status_code == 200
         assert len(leaflet_js.text) > 10000
 
-        # Evaluation route stays out until Phase 4
-        assert client.get("/evaluation").status_code == 404
+        # Separate /evaluation route is active in Phase 4 (strictly isolated tests in test_evaluation.py)
+        assert client.get("/evaluation").status_code == 200
 
         # Verify transit_progress field exposed in /state?t= when tankers are moving
         run_id = client.post(

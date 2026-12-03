@@ -1,0 +1,130 @@
+.eval-container {
+  max-width: 860px;
+  margin: 20px auto;
+  padding: 0 16px 40px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ethics-notice {
+  background: #fffbeb;
+  border: 1.5px solid var(--oi-amber);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #78350f;
+}
+
+.eval-panel h1 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+.eval-panel h2 {
+  margin: 18px 0 6px 0;
+  font-size: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.consent-box {
+  background: #fff7ed;
+  border: 2px dashed var(--oi-vermilion);
+  border-radius: 6px;
+  padding: 14px;
+  margin: 10px 0;
+  font-weight: 700;
+  color: #7c2d12;
+}
+
+.consent-check-row {
+  margin: 12px 0;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.eval-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.likert-fieldset {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
+
+.likert-fieldset legend {
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+.likert-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .likert-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.likert-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  background: #f8fafc;
+}
+
+.likert-choice:has(input:checked) {
+  border-color: var(--oi-blue);
+  background: #eff6ff;
+  font-weight: 700;
+}
+
+.likert-num {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.likert-caption {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.done-summary {
+  margin: 10px 0 0 0;
+  padding-left: 18px;
+}
